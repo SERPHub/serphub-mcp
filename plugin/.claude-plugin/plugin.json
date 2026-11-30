@@ -1,0 +1,28 @@
+{
+  "name": "serphub",
+  "displayName": "SERPHub",
+  "version": "1.0.0",
+  "description": "SEO and website monitoring for the sites in your SERPHub account: audits and issues, search performance across Google, Bing and Yandex, Search Console keywords and pages, uptime, backlinks and local SEO, with skills for a health review and a cross-engine search review.",
+  "author": {
+    "name": "SERPHub",
+    "email": "support@serphub.io",
+    "url": "https://serphub.io"
+  },
+  "homepage": "https://serphub.io",
+  "repository": "https://github.com/SERPHub/serphub-mcp",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "search console",
+    "bing",
+    "yandex",
+    "site audit",
+    "uptime",
+    "local seo"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://serphub.io/help/connect-serphub-to-claude",
+  "supportUrl": "https://serphub.io/contact",
+  "privacyPolicyUrl": "https://serphub.io/privacy",
+  "termsOfServiceUrl": "https://serphub.io/terms"
+}

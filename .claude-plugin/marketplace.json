@@ -1,0 +1,16 @@
+{
+  "name": "serphub",
+  "description": "SERPHub's official Claude plugin: SEO and website monitoring for the sites in your SERPHub account.",
+  "owner": {
+    "name": "SERPHub",
+    "email": "support@serphub.io",
+    "url": "https://serphub.io"
+  },
+  "plugins": [
+    {
+      "name": "serphub",
+      "source": "./plugin",
+      "description": "Audits and issues, search performance across Google, Bing and Yandex, Search Console keywords and pages, uptime, backlinks and local SEO, with skills for a health review and a cross-engine search review."
+    }
+  ]
+}
