@@ -5,7 +5,7 @@
 Connect Claude, ChatGPT, Cursor and other MCP clients to the websites in your **[SERPHub](https://serphub.io)** account: technical SEO audits and issues, search performance across Google, Bing and Yandex, Search Console keywords and pages, content decay, uptime, backlinks, local SEO and AI readiness.
 
 - **MCP endpoint:** `https://serphub.io/mcp` (Streamable HTTP)
-- **Sign-in:** OAuth 2.1 with dynamic client registration and PKCE. Most clients open a SERPHub sign-in window the first time; no key to paste. A bearer token from **Account → MCP** also works for clients without OAuth.
+- **Sign-in:** OAuth 2.1 with dynamic client registration and PKCE. Claude, Claude Code and ChatGPT open a SERPHub sign-in window the first time; no key to paste. Other clients use a bearer token from **Account → MCP**.
 - **Plans:** every paid SERPHub plan (Starter, Pro, Agency, the free Pro trial, and AppSumo lifetime plans) includes MCP with a monthly allowance of tool calls. The Free plan does not.
 - **Docs:** [Connect SERPHub to Claude](https://serphub.io/help/connect-serphub-to-claude) · [Connect SERPHub to ChatGPT](https://serphub.io/help/connect-serphub-to-chatgpt) · [API docs](https://serphub.io/api-docs)
 
@@ -31,30 +31,36 @@ claude plugin install serphub --marketplace SERPHub/serphub-mcp
 Open the **[SERPHub plugin in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abcf5986ff8819195314d9ef515e1f7)**, select **Connect** and sign in.
 
 ### Cursor
-Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global). Cursor signs in with OAuth on first use:
+Create a token in SERPHub under **Account → MCP → API Tokens**, then add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
 ```json
 {
   "mcpServers": {
     "serphub": {
-      "url": "https://serphub.io/mcp"
+      "url": "https://serphub.io/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_SERPHUB_TOKEN"
+      }
     }
   }
 }
 ```
+Sign-in with OAuth from Cursor is not supported yet; use a token for now.
 
 ### VS Code
-Add to `.vscode/mcp.json`:
+Create a token in SERPHub under **Account → MCP → API Tokens**, then add to `.vscode/mcp.json`:
 ```json
 {
   "servers": {
     "serphub": {
       "type": "http",
-      "url": "https://serphub.io/mcp"
+      "url": "https://serphub.io/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_SERPHUB_TOKEN"
+      }
     }
   }
 }
 ```
-If your VS Code version does not open a sign-in window, create a token in SERPHub under **Account → MCP** and add `"headers": { "Authorization": "Bearer YOUR_SERPHUB_TOKEN" }` to the entry.
 
 ### Any other MCP client
 Point it at `https://serphub.io/mcp` over Streamable HTTP. Clients that support MCP OAuth discover everything from the server's `401` and `/.well-known/oauth-protected-resource/mcp`; others can send `Authorization: Bearer YOUR_SERPHUB_TOKEN`.
