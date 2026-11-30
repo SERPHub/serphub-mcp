@@ -5,7 +5,7 @@
 Connect Claude, ChatGPT, Cursor and other MCP clients to the websites in your **[SERPHub](https://serphub.io)** account: technical SEO audits and issues, search performance across Google, Bing and Yandex, Search Console keywords and pages, content decay, uptime, backlinks, local SEO and AI readiness.
 
 - **MCP endpoint:** `https://serphub.io/mcp` (Streamable HTTP)
-- **Sign-in:** OAuth 2.1 with dynamic client registration and PKCE. Claude, Claude Code and ChatGPT open a SERPHub sign-in window the first time; no key to paste. Other clients use a bearer token from **Account → MCP**.
+- **Sign-in:** OAuth 2.1 with dynamic client registration and PKCE. Claude, Claude Code and ChatGPT are confirmed to open a SERPHub sign-in window the first time, with no key to paste. Cursor and VS Code use a bearer token from **Account → MCP** for now, and any client can.
 - **Plans:** every paid SERPHub plan (Starter, Pro, Agency, the free Pro trial, and AppSumo lifetime plans) includes MCP with a monthly allowance of tool calls. The Free plan does not.
 - **Docs:** [Connect SERPHub to Claude](https://serphub.io/help/connect-serphub-to-claude) · [Connect SERPHub to ChatGPT](https://serphub.io/help/connect-serphub-to-chatgpt) · [API docs](https://serphub.io/api-docs)
 
@@ -44,7 +44,7 @@ Create a token in SERPHub under **Account → MCP → API Tokens**, then add to 
   }
 }
 ```
-Sign-in with OAuth from Cursor is not supported yet; use a token for now.
+Sign-in with OAuth from Cursor is not supported yet; use a token for now. <!-- Switch this section and examples/cursor-mcp.json back to the URL-only config once SERPHub/SERPHub#267 is live and a real Cursor sign-in works (see the app repo's docs/CLAUDE_CONNECTOR.md). -->
 
 ### VS Code
 Create a token in SERPHub under **Account → MCP → API Tokens**, then add to `.vscode/mcp.json`:
@@ -63,7 +63,7 @@ Create a token in SERPHub under **Account → MCP → API Tokens**, then add to 
 ```
 
 ### Any other MCP client
-Point it at `https://serphub.io/mcp` over Streamable HTTP. Clients that support MCP OAuth discover everything from the server's `401` and `/.well-known/oauth-protected-resource/mcp`; others can send `Authorization: Bearer YOUR_SERPHUB_TOKEN`.
+Point it at `https://serphub.io/mcp` over Streamable HTTP. A client that supports MCP OAuth with dynamic client registration and an `https` or loopback (`http://localhost:PORT`) redirect discovers everything from the server's `401` and `/.well-known/oauth-protected-resource/mcp`. If yours doesn't sign in, send `Authorization: Bearer YOUR_SERPHUB_TOKEN` with a token from **Account → MCP**.
 
 ---
 

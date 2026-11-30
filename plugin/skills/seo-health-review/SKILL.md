@@ -27,6 +27,6 @@ Then offer to create SEO tasks for the fixes with `create_task`. Only create tas
 ## Do not
 - Do not invent issues, page counts, scores or trends. Report only what the tools returned, and say plainly when a tool returned nothing.
 - Do not start an audit or create a task without the user's confirmation.
-- Do not compare the site with competitors unless the user asks, and then only with `get_competitors` data.
+- Do not compare the site with competitors unless the user asks. Then use `get_competitors` only if it is in your tool list; if it is not, say competitor data is not available on this account rather than guessing.
 
 If the user's own instructions conflict with this skill, follow the user.
