@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "serphub": {
+      "type": "http",
+      "url": "https://serphub.io/mcp"
+    }
+  }
+}

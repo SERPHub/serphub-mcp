@@ -2,119 +2,131 @@
 
 [![SERPHub MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.serphub/serphub/badges/score.svg)](https://glama.ai/mcp/connectors/io.serphub/serphub)
 
-Connect AI assistants (Claude Desktop, Cursor, VS Code, Windsurf, Antigravity, and any MCP-compatible client) directly to your **[SERPHub](https://serphub.io)** SEO data — covering Google Search Console, Bing Webmaster Tools, Yandex Webmaster, technical site audits, local rank grids, AI visibility (AEO), backlinks, and client reports.
+Connect Claude, ChatGPT, Cursor and other MCP clients to the websites in your **[SERPHub](https://serphub.io)** account: technical SEO audits and issues, search performance across Google, Bing and Yandex, Search Console keywords and pages, content decay, uptime, backlinks, local SEO and AI readiness.
 
-- **MCP Endpoint:** `https://serphub.io/mcp`
-- **API & MCP Documentation:** [https://serphub.io/api-docs](https://serphub.io/api-docs)
-- **Protocol:** Model Context Protocol (Streamable HTTP) with OAuth 2.0 or Sanctum Bearer token authentication
+- **MCP endpoint:** `https://serphub.io/mcp` (Streamable HTTP)
+- **Sign-in:** OAuth 2.1 with dynamic client registration and PKCE. Most clients open a SERPHub sign-in window the first time; no key to paste. A bearer token from **Account → MCP** also works for clients without OAuth.
+- **Plans:** every paid SERPHub plan (Starter, Pro, Agency, the free Pro trial, and AppSumo lifetime plans) includes MCP with a monthly allowance of tool calls. The Free plan does not.
+- **Docs:** [Connect SERPHub to Claude](https://serphub.io/help/connect-serphub-to-claude) · [Connect SERPHub to ChatGPT](https://serphub.io/help/connect-serphub-to-chatgpt) · [API docs](https://serphub.io/api-docs)
 
 ---
 
-## Quick Start
+## Connect
 
-### 1. Get your SERPHub token (or use OAuth)
-1. Sign in to [SERPHub](https://serphub.io/login) (free tier available).
-2. Open **Account → MCP & API** (`https://serphub.io/account/mcp`) to create a personal access token, or connect directly via OAuth when your client supports MCP OAuth discovery.
+### Claude (claude.ai, Desktop, mobile)
+SERPHub is in Claude's connector directory: open the **[SERPHub listing](https://claude.ai/directory/serphub)**, or in Claude go to **Customize → Connectors** and search for SERPHub, then select **Connect** and sign in.
 
-### 2. Add to your AI client
+### Claude Code
+```bash
+claude mcp add --transport http serphub https://serphub.io/mcp
+```
+Then run `/mcp` in Claude Code, choose **serphub** and sign in.
 
-#### Cursor / VS Code / Antigravity (`.mcp.json` or `mcp.json`)
+Or install the **SERPHub plugin**, which adds the same server plus skills for an SEO health review and a cross-engine search review (see [`plugin/`](./plugin)):
+```bash
+claude plugin install serphub --marketplace SERPHub/serphub-mcp
+```
+
+### ChatGPT
+Open the **[SERPHub plugin in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abcf5986ff8819195314d9ef515e1f7)**, select **Connect** and sign in.
+
+### Cursor
+Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global). Cursor signs in with OAuth on first use:
 ```json
 {
   "mcpServers": {
     "serphub": {
-      "url": "https://serphub.io/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_SERPHUB_TOKEN"
-      }
+      "url": "https://serphub.io/mcp"
     }
   }
 }
 ```
 
-#### Claude Desktop (`claude_desktop_config.json`)
-Claude Desktop supports remote MCP servers via `mcp-remote` (or native Connectors):
+### VS Code
+Add to `.vscode/mcp.json`:
 ```json
 {
-  "mcpServers": {
+  "servers": {
     "serphub": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://serphub.io/mcp",
-        "--header",
-        "Authorization: Bearer YOUR_SERPHUB_TOKEN"
-      ]
+      "type": "http",
+      "url": "https://serphub.io/mcp"
     }
   }
 }
 ```
+If your VS Code version does not open a sign-in window, create a token in SERPHub under **Account → MCP** and add `"headers": { "Authorization": "Bearer YOUR_SERPHUB_TOKEN" }` to the entry.
+
+### Any other MCP client
+Point it at `https://serphub.io/mcp` over Streamable HTTP. Clients that support MCP OAuth discover everything from the server's `401` and `/.well-known/oauth-protected-resource/mcp`; others can send `Authorization: Bearer YOUR_SERPHUB_TOKEN`.
 
 ---
 
-## Available MCP Tools (37 Tools)
+## Tools
 
-### Sites & Audits
-- `list_sites` — List websites in your SERPHub account (call this first to get `site_id`)
-- `get_site` — Get site details, health score, and connection status
-- `create_site` — Add a new website to your account
-- `run_audit` — Start a full technical SEO crawl/audit
-- `get_audit_progress` — Poll progress of an active audit
-- `get_audit` — Retrieve completed audit summary and scores
-- `get_issues` — List technical SEO issues filtered by severity or type
-- `get_pages` — Inspect crawled pages, status codes, titles, meta, and word counts
-- `get_internal_links` — Analyze internal link graph and orphan pages
-- `get_no_index` — List pages blocked from indexing (`noindex`, `robots.txt`, canonicals)
-- `get_site_snapshots` — Compare historical site audit snapshots
-- `get_uptime` — Check uptime monitoring status and incidents
+Tools marked ✎ make changes; clients that respect MCP tool annotations ask before running them. SERPHub exposes no tool that deletes a site or a task.
 
-### Search Console, Bing & Yandex Intelligence
-- `get_search_overview` — Combined clicks, impressions, CTR, and average position across connected search engines
-- `get_keywords` — Top queries with clicks, impressions, CTR, and position
-- `get_visibility` — Search visibility score and trend
-- `get_cannibalization` — Detect keywords where multiple URLs compete for rankings
-- `get_content_decay` — Identify pages losing clicks/impressions over time
-- `get_clusters` — Topic/keyword clusters
-- `get_search_intent` — Query intent classification
+**Sites & monitoring**
+- `list_sites`: the websites in your account (call this first to get a `site_id`)
+- `get_site`: one site's health score, audit status, uptime and connected integrations
+- `create_site` ✎: add a website
+- `get_uptime`: uptime status, uptime percentage, response times and the latest checks
+- `get_site_history`: weekly snapshots of health score, clicks, impressions, position and issues
+- `get_notifications` / `mark_notifications_read` ✎: account alerts
 
-### AI Visibility (AEO / GEO)
-- `get_aeo_status` — AI readiness and visibility overview
-- `run_aeo_audit` — Run an AI Engine Optimization audit
-- `run_geo_check` — Check brand/citation presence across AI answer engines
-- `get_ai_mentions` — Track brand mentions in AI responses
-- `get_prompt_bank` — Manage tracked AI prompts
+**Technical SEO audits**
+- `run_audit` ✎: start a crawl and audit
+- `get_audit_progress`: progress of a running audit
+- `get_audit`: the latest completed audit's score, issue counts and top issues
+- `get_issues`: audit issues, filterable by severity
+- `get_pages`: crawled pages with status, titles, word count, Search Console, GA4 and PageSpeed data
+- `get_internal_links`: internal link graph and orphan pages
+- `get_noindex_candidates`: pages worth noindexing
 
-### Local SEO & Google Business Profile
-- `get_local_rank_scan` — Local Pack / rank grid scan results
-- `get_gbp_search_terms` — Google Business Profile discovery search terms
-- `get_gbp_reviews` — Customer reviews and ratings
+**Search performance (Google, Bing, Yandex)**
+- `get_search_overview`: clicks, impressions, CTR and position with like-for-like period changes, per engine or combined
+- `get_keywords`: top Search Console queries and their ranking pages
+- `get_visibility`: Search Console visibility: position buckets and top-ranking keywords
+- `get_keyword_cannibalization`: keywords where several pages compete
+- `get_content_decay`: pages losing (or gaining) clicks over six months
+- `get_topic_clusters`: queries grouped into topics
+- `get_search_intent`: Search Console queries grouped by search intent
 
-### Backlinks, Competitors, Content & Workflows
-- `get_backlinks` — Backlink profile and referring domains
-- `get_competitors` — Tracked competitor domains
-- `get_reports` — Generated white-label SEO reports
-- `list_content_briefs` / `create_content_brief` — SEO content briefs
-- `list_tasks` / `create_task` / `update_task` — SEO action tasks
-- `get_notifications` / `mark_notifications_read` — Account alerts
+**Backlinks**
+- `get_backlinks`: backlink profile and referring domains
 
----
+**Local SEO**
+- `get_business_reviews`: Google Business Profile reviews and ratings
+- `get_business_search_terms`: searches that found the Business Profile
+- `get_local_rank_grid`: local rank grid scans
 
-## Example Prompts
+**AI readiness**
+- `get_ai_readiness`: how ready the site is for AI search and assistants
+- `run_ai_readiness_check` ✎: run a new AI readiness check
 
-- *"Call `list_sites` and summarize the top high-severity technical SEO issues across my sites."*
-- *"Find keyword cannibalization on site ID 23 and list which URLs should be merged or canonicalized."*
-- *"Check content decay over the last 90 days and suggest which pages to refresh first."*
-- *"Compare our Google Search Console and Bing performance for the last 30 days."*
+**Content & workflow**
+- `list_content_briefs` / `create_content_brief` ✎: SEO content briefs (uses AI credits)
+- `list_tasks` / `create_task` ✎ / `update_task` ✎: SEO tasks
+- `list_reports`: saved and scheduled client reports
+
+Some tools appear only when the matching feature is available on your account.
 
 ---
 
-## Links
+## Example prompts
 
-- Website: [https://serphub.io](https://serphub.io)
-- API & MCP Docs: [https://serphub.io/api-docs](https://serphub.io/api-docs)
-- White-Label SEO Reports: [https://serphub.io/features/white-label-seo-reports](https://serphub.io/features/white-label-seo-reports)
+- "Which websites do I have in SERPHub?"
+- "What's the SEO health score of example.com and what are its most serious issues?"
+- "How has example.com performed over the last 30 days on Google, Bing and Yandex?"
+- "Which pages lost the most clicks in the last six months, and which keywords do several pages compete for?"
+- "Is example.com up right now, and how fast does it respond?"
+- "Create a high-priority task on example.com to fix pages missing a meta description."
+
+---
+
+## Privacy
+
+SERPHub returns only data for websites in your own account or shared with you, under your own sign-in. See the "AI assistants and connected apps" section of the [Privacy Policy](https://serphub.io/privacy). Support: [serphub.io/contact](https://serphub.io/contact) or support@serphub.io.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).
