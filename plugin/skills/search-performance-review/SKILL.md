@@ -15,12 +15,16 @@ Use this skill when the user wants to understand a site's search traffic across 
    - If Google answers that access was lost, tell the user to reconnect Google in the SERPHub web app.
 2. For each connected engine, report clicks, impressions, CTR and average position from `kpi.current`, and the change from `kpi.changes`.
    - Use `kpi.changes` as given. Do not work out your own percentages from `current` and `previous`: when `compared_days` is present, Google had not reported the whole period yet, and the change covers only the first `compared_days` days of each period.
+   - A change of `null` means there is nothing to compare against (the earlier period had no clicks, for example). Say "new" or "no earlier data", never 0% or infinite growth.
+   - If `kpi.current.no_data` is true, the engine reported nothing for the period. Say so rather than reporting zeros.
    - A lower average position is better. Google data runs about two to three days behind; the most recent days can be missing.
 3. Call `get_content_decay` with `view` set to `trend` to find pages losing clicks over the last six months.
    - A page flagged `insufficient_data` has too little traffic to judge. Leave it out rather than calling it stable or declining.
    - If the answer says an engine needs reconnecting, pass that on.
    - Yandex has no per-page data, so losing pages come from Google, or Bing with `engine` set to `bing`.
+   - An empty list with `status` ready means no page is losing clicks. Say that.
 4. Call `get_keyword_cannibalization` to find keywords where several pages compete.
+   - The brand name ranking on many pages, or pages that are language versions of each other, is expected. Do not recommend merging them; focus on non-brand keywords where two pages in the same language compete.
 5. If Search Console is connected, call `get_keywords` for the top queries behind the numbers.
 
 ## Output
